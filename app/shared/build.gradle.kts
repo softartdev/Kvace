@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.koinCompiler)
 }
 
 kotlin {
@@ -89,6 +90,10 @@ kotlin {
             implementation(libs.koin.test)
         }
     }
+}
+
+koinCompiler {
+    userLogs = true
 }
 
 aboutLibraries {

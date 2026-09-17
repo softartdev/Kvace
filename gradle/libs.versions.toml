@@ -18,6 +18,7 @@ composeHotReload = "1.2.0"
 composeMaterialAdaptive = "1.2.0"
 junit = "4.13.2"
 koin = "4.2.2"
+koin-compiler = "1.2.1"
 koog = "1.2.0"
 kermit = "2.2.0"
 kotlin = "2.4.20"
@@ -109,4 +110,5 @@ composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "k
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+koinCompiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koin-compiler" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }

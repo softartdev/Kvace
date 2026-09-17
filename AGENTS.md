@@ -71,7 +71,7 @@ Each feature (`chat`, `agent`, `settings`) is split into four modules: `domain`,
 | Language | Kotlin 2.4.10 |
 | UI | Compose Multiplatform 1.12.0 + Compose Material3 1.9.0 (stable) |
 | Navigation | Navigation Compose 2.9.2 with `@Serializable` typed routes |
-| DI | Koin 4.2.2 Safe DSL (`singleOf`, `factoryOf`, `viewModelOf`) |
+| DI | Koin 4.2.2 Safe DSL (`singleOf`, `factoryOf`, `viewModelOf`) + Koin Compiler Plugin 1.2.1 |
 | HTTP | Ktor 3.5.2 (CIO engine on Android) |
 | Persistence | Multiplatform Settings 1.3.0 |
 | Logging | Kermit 2.1.0 |
