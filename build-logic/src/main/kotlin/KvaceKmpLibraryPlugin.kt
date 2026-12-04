@@ -19,6 +19,7 @@ class KvaceKmpLibraryPlugin : Plugin<Project> {
 
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
         val compileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
+        val compileSdkMinor = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
         val minSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
 
         extensions.configure<KotlinMultiplatformExtension> {
@@ -32,7 +33,11 @@ class KvaceKmpLibraryPlugin : Plugin<Project> {
             iosArm64()
             iosSimulatorArm64()
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
-                this.compileSdk = compileSdk
+                compileSdk {
+                    version = release(compileSdk) {
+                        minorApiLevel = compileSdkMinor
+                    }
+                }
                 this.minSdk = minSdk
                 compilerOptions {
                     jvmTarget.set(JvmTarget.JVM_11)

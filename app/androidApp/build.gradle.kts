@@ -14,8 +14,11 @@ val releaseVersion = Properties().apply {
 
 android {
     namespace = "com.softartdev.kvace"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        }
+    }
     defaultConfig {
         applicationId = "com.softartdev.kvace"
         minSdk = libs.versions.android.minSdk.get().toInt()
